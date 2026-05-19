@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Angular build output
+dist/
+.angular/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log

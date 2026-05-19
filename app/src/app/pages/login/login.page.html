@@ -1,0 +1,33 @@
+<ion-content class="ion-padding" color="light">
+  <div class="login-container">
+    <div class="login-box">
+      <div class="logo-area">
+        <ion-icon name="construct-outline" color="primary" style="font-size: 64px;"></ion-icon>
+        <h2>SysChamados</h2>
+        <p>Controle Técnico</p>
+      </div>
+
+      <ion-card>
+        <ion-card-content>
+          <ion-item class="ion-margin-bottom">
+            <ion-label position="floating">Usuário</ion-label>
+            <ion-input type="text" [(ngModel)]="usuario"></ion-input>
+          </ion-item>
+
+          <ion-item class="ion-margin-bottom">
+            <ion-label position="floating">Senha</ion-label>
+            <ion-input type="password" [(ngModel)]="senha"></ion-input>
+          </ion-item>
+
+          <ion-text color="danger" *ngIf="erro">
+            <p class="ion-text-center"><strong>{{ erro }}</strong></p>
+          </ion-text>
+
+          <ion-button expand="block" (click)="fazerLogin()" class="ion-margin-top">
+            ENTRAR
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

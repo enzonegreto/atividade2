@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo Geral</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <div class="ion-text-center ion-padding-bottom">
+    <h2>Total Geral de Chamados</h2>
+    <h1 style="font-size: 48px; color: var(--ion-color-primary); margin: 0;">{{ stats.total }}</h1>
+  </div>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Por Status</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-icon name="alert-circle" slot="start" color="primary"></ion-icon>
+          <ion-label>Abertos</ion-label>
+          <ion-badge slot="end" color="primary">{{ stats.porStatus.aberto || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="construct" slot="start" color="warning"></ion-icon>
+          <ion-label>Em Atendimento</ion-label>
+          <ion-badge slot="end" color="warning">{{ stats.porStatus.emAtendimento || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+          <ion-label>Concluídos</ion-label>
+          <ion-badge slot="end" color="success">{{ stats.porStatus.concluido || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="close-circle" slot="start" color="danger"></ion-icon>
+          <ion-label>Cancelados</ion-label>
+          <ion-badge slot="end" color="danger">{{ stats.porStatus.cancelado || 0 }}</ion-badge>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Por Prioridade</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-label>Baixa</ion-label>
+          <ion-badge slot="end" color="success">{{ stats.porPrioridade.baixa || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-label>Média</ion-label>
+          <ion-badge slot="end" color="warning">{{ stats.porPrioridade.media || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-label>Alta</ion-label>
+          <ion-badge slot="end" color="danger">{{ stats.porPrioridade.alta || 0 }}</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-label>Urgente</ion-label>
+          <ion-badge slot="end" color="dark">{{ stats.porPrioridade.urgente || 0 }}</ion-badge>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

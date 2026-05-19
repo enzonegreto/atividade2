@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Abertura de Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Solicitante *</ion-label>
+        <ion-input type="text" [(ngModel)]="chamado.solicitante" name="solicitante" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Setor</ion-label>
+        <ion-input type="text" [(ngModel)]="chamado.setor" name="setor"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Título do Chamado *</ion-label>
+        <ion-input type="text" [(ngModel)]="chamado.titulo" name="titulo" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Descrição do Problema *</ion-label>
+        <ion-textarea [(ngModel)]="chamado.descricao" name="descricao" rows="4" required></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Prioridade *</ion-label>
+        <ion-select [(ngModel)]="chamado.prioridade" name="prioridade" interface="popover" required>
+          <ion-select-option value="Baixa">Baixa</ion-select-option>
+          <ion-select-option value="Média">Média</ion-select-option>
+          <ion-select-option value="Alta">Alta</ion-select-option>
+          <ion-select-option value="Urgente">Urgente</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Técnico Responsável *</ion-label>
+        <ion-select [(ngModel)]="chamado.tecnicoId" name="tecnicoId" interface="action-sheet" required placeholder="Selecione um técnico">
+          <ion-select-option *ngFor="let t of tecnicos" [value]="t.id">{{ t.nome }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Observação Inicial</ion-label>
+        <ion-textarea [(ngModel)]="chamado.observacao" name="observacao" rows="2"></ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <ion-text color="danger" *ngIf="erro">
+      <p><strong>{{ erro }}</strong></p>
+    </ion-text>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Registrar Chamado
+    </ion-button>
+  </form>
+</ion-content>

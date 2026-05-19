@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Nome do Técnico *</ion-label>
+        <ion-input type="text" [(ngModel)]="tecnico.nome" name="nome" required placeholder="Ex: João Silva"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Contato *</ion-label>
+        <ion-input type="tel" [(ngModel)]="tecnico.contato" name="contato" required placeholder="(XX) XXXXX-XXXX"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Especialidade *</ion-label>
+        <ion-select [(ngModel)]="tecnico.especialidade" name="especialidade" interface="action-sheet" placeholder="Selecione">
+          <ion-select-option value="Hardware">Hardware</ion-select-option>
+          <ion-select-option value="Software">Software</ion-select-option>
+          <ion-select-option value="Rede">Rede</ion-select-option>
+          <ion-select-option value="Impressora">Impressora</ion-select-option>
+          <ion-select-option value="Sistema Interno">Sistema Interno</ion-select-option>
+          <ion-select-option value="Outros">Outros</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Situação</ion-label>
+        <ion-select [(ngModel)]="tecnico.situacao" name="situacao" interface="popover">
+          <ion-select-option value="Ativo">Ativo</ion-select-option>
+          <ion-select-option value="Inativo">Inativo</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <ion-text color="danger" *ngIf="erro">
+      <p><strong>{{ erro }}</strong></p>
+    </ion-text>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Salvar Técnico
+    </ion-button>
+  </form>
+</ion-content>

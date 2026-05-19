@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/chamado-detalhe/' + (chamado?.id || '')"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="!chamado" class="ion-text-center">
+    <p>Chamado não encontrado.</p>
+  </div>
+
+  <form *ngIf="chamado" (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Status Atual *</ion-label>
+        <ion-select [(ngModel)]="statusNovo" name="status" interface="popover" required>
+          <ion-select-option value="Aberto">Aberto</ion-select-option>
+          <ion-select-option value="Em Atendimento">Em Atendimento</ion-select-option>
+          <ion-select-option value="Concluído">Concluído</ion-select-option>
+          <ion-select-option value="Cancelado">Cancelado</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Nova Observação / Registro de Ação</ion-label>
+        <ion-textarea [(ngModel)]="novaObservacao" name="novaObservacao" rows="4" placeholder="Descreva o que foi feito..."></ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <ion-text color="danger" *ngIf="erro">
+      <p><strong>{{ erro }}</strong></p>
+    </ion-text>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Atualizar Chamado
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Menu Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <div class="menu-grid">
+    <ion-card button routerLink="/chamados">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="list-outline" color="primary" class="menu-icon"></ion-icon>
+        <h2>Lista de Chamados</h2>
+        <p>Ver e gerenciar</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/chamado-cadastro">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="add-circle-outline" color="success" class="menu-icon"></ion-icon>
+        <h2>Novo Chamado</h2>
+        <p>Abrir atendimento</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/tecnicos">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="people-outline" color="tertiary" class="menu-icon"></ion-icon>
+        <h2>Técnicos</h2>
+        <p>Gerenciar equipe</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/tecnico-cadastro">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="person-add-outline" color="secondary" class="menu-icon"></ion-icon>
+        <h2>Novo Técnico</h2>
+        <p>Cadastrar técnico</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/resumo">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="pie-chart-outline" color="warning" class="menu-icon"></ion-icon>
+        <h2>Resumo</h2>
+        <p>Estatísticas gerais</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/sobre">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="information-circle-outline" color="medium" class="menu-icon"></ion-icon>
+        <h2>Sobre</h2>
+        <p>Info do App</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="ion-padding-top ion-text-center">
+    <ion-button color="danger" fill="outline" routerLink="/login">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair do Sistema
+    </ion-button>
+  </div>
+</ion-content>

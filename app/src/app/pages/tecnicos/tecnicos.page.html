@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Técnicos Cadastrados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/tecnico-cadastro">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <div *ngIf="tecnicos.length === 0" class="ion-text-center ion-padding">
+    <ion-icon name="people-outline" style="font-size: 64px; color: var(--ion-color-medium);"></ion-icon>
+    <p>Nenhum técnico cadastrado.</p>
+  </div>
+
+  <ion-card *ngFor="let tec of tecnicos">
+    <ion-item lines="none">
+      <ion-avatar slot="start">
+        <ion-icon name="person-circle" style="font-size: 40px; color: var(--ion-color-primary);"></ion-icon>
+      </ion-avatar>
+      <ion-label>
+        <h2><strong>{{ tec.nome }}</strong></h2>
+        <p>{{ tec.especialidade }} | {{ tec.contato }}</p>
+      </ion-label>
+      <ion-badge slot="end" [color]="tec.situacao === 'Ativo' ? 'success' : 'medium'">
+        {{ tec.situacao }}
+      </ion-badge>
+    </ion-item>
+    
+    <div class="ion-text-right ion-padding-end ion-padding-bottom">
+      <ion-button fill="clear" color="danger" size="small" (click)="excluir(tec.id)">
+        <ion-icon name="trash" slot="start"></ion-icon> Excluir
+      </ion-button>
+    </div>
+  </ion-card>
+</ion-content>
